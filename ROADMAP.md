@@ -3,6 +3,7 @@
 ## Board-free rehearsal
 
 - [x] Generate offline JSON windows with repeat and miss controls, including empty windows.
+- [x] Stream authenticated simulated passages with delayed delivery, disconnects and ordered retries.
 - [ ] Compare simulated passes with a known consist and record discrepancies for operator review.
 
 ## Physical experiments
