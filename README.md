@@ -4,7 +4,20 @@ Report equipment sightings at known checkpoints. The registry maps replaceable t
 
 ## Status
 
-Planning only. No implementation or validation results are included.
+The Python 3 simulator generates one [draft passage file](https://github.com/railruntime/protocol/blob/main/RFID.md) per run using only the standard library. Physical reader hardware, transport and firmware are still open.
+
+## Try a passage
+
+For a [server rehearsal](https://github.com/railruntime/server/blob/main/docs/rfid.md), first register reader `reader-1` at checkpoint `west-yard` and assign synthetic tag `00A1` to an item in the roster. Use aligned clocks. Then run
+
+```sh
+python3 -B simulate.py --reader reader-1 --checkpoint west-yard --repeat 2 --miss 2 00A1 B202 FFFF > passage.json
+python3 -B -m unittest -v
+```
+
+Import the file on **Railroad → RFID**. The simulator skips the second input and reports each remaining tag twice. Leave `FFFF` unassigned to exercise unknown reads. Retry with the same file to preserve its passage ID.
+
+Use one-based `--miss` positions multiple times to omit several tags. Omit all tags for an empty window. The generator accepts hexadecimal byte pairs, preserves leading zeros and emits uppercase IDs. The limit is 128 reads after repetition. These are synthetic windows. They cannot predict radio performance.
 
 [Component roadmap](ROADMAP.md) · [System proposal](https://github.com/railruntime/architecture/blob/main/SYSTEM_CONTEXT.md) · [Contributing](https://github.com/railruntime/.github/blob/main/CONTRIBUTING.md)
 
